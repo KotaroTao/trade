@@ -1,0 +1,62 @@
+# キオクシア(285A) 売買シグナルの自動更新（GitHub Pages の docs/ を更新）
+# 時刻は UTC。JST = UTC+9。GitHub の定期実行は混雑時に数分〜数十分遅れることがある。
+name: kioxia-signals
+
+on:
+  schedule:
+    - cron: "10 23 * * 0-4"   # 月〜金 8:10 JST 朝シグナル
+    - cron: "35 23 * * 0-4"   # 月〜金 8:35 JST 朝シグナル（予備）
+    - cron: "35 1 * * 1-5"    # 月〜金 10:35 JST 夜間シグナル
+    - cron: "20 3 * * 1-5"    # 月〜金 12:20 JST 夜間シグナル（予備）
+    - cron: "0 8 * * 1-5"     # 月〜金 17:00 JST 結果の記録
+  workflow_dispatch:
+    inputs:
+      phase:
+        description: "実行する処理"
+        type: choice
+        options: [morning, midday, evening]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kioxia-signals
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Decide phase
+        id: phase
+        env:
+          INPUT_PHASE: ${{ inputs.phase }}
+        run: |
+          if [ -n "$INPUT_PHASE" ]; then p="$INPUT_PHASE"
+          else
+            H=$(TZ=Asia/Tokyo date +%-H)
+            if [ "$H" -lt 10 ]; then p=morning; elif [ "$H" -lt 15 ]; then p=midday; else p=evening; fi
+          fi
+          echo "phase=$p" >> "$GITHUB_OUTPUT"
+      - name: Run
+        env:
+          PHASE: ${{ steps.phase.outputs.phase }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python -m kioxia.live "$PHASE"
+      - name: Commit
+        env:
+          PHASE: ${{ steps.phase.outputs.phase }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/signals.json
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "signals: $PHASE $(TZ=Asia/Tokyo date +%F)"
+          git push

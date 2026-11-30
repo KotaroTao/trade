@@ -1,0 +1,5 @@
+yfinance>=1.0
+pandas>=2.2
+numpy>=1.26
+jpholiday>=1.0
+# 研究用（kioxia.system の図）: matplotlib
