@@ -1,0 +1,882 @@
+{
+ "records": [
+  {
+   "date": "2026-10-28",
+   "morning": {
+    "generated_at": "2026-11-30T19:56:37+09:00",
+    "pred": -0.00665,
+    "direction": -1,
+    "prev_close": 12605.0,
+    "drivers": {
+     "us_sndk": 0.0392,
+     "us_mu": 0.0277,
+     "us_sox": 0.036,
+     "us_nvda": 0.009,
+     "ov_nk_fut": 0.0144,
+     "ov_usdjpy": 0.0015
+    },
+    "vol_ann": 0.7521,
+    "lev25": 0.3324,
+    "shares25": 200,
+    "lev50": 0.6648,
+    "shares50": 500
+   },
+   "backfill": true,
+   "midday": {
+    "generated_at": "2026-11-30T19:56:37+09:00",
+    "open": 13230.0,
+    "h1_close": 13555.0,
+    "h1_ret": 0.02457,
+    "overnight": 1
+   },
+   "result": {
+    "open": 13230.0,
+    "close": 14340.0,
+    "oc": 0.0839,
+    "intraday_ret": -0.0849,
+    "intraday_pnl100": -112323,
+    "next_open": 14850.0,
+    "overnight_ret": 0.03456,
+    "overnight_pnl100": 49566
+   }
+  },
+  {
+   "date": "2026-10-29",
+   "morning": {
+    "generated_at": "2026-11-30T19:56:38+09:00",
+    "pred": -0.01345,
+    "direction": -1,
+    "prev_close": 14340.0,
+    "drivers": {
+     "us_sndk": 0.0766,
+     "us_mu": 0.0586,
+     "us_sox": 0.0175,
+     "us_nvda": -0.0117,
+     "ov_nk_fut": 0.0034,
+     "ov_usdjpy": -0.0001
+    },
+    "vol_ann": 0.9233,
+    "lev25": 0.2708,
+    "shares25": 100,
+    "lev50": 0.5415,
+    "shares50": 300
+   },
+   "backfill": true,
+   "midday": {
+    "generated_at": "2026-11-30T19:56:38+09:00",
+    "open": 14765.0,
+    "h1_close": 15195.0,
+    "h1_ret": 0.02912,
+    "overnight": 1
+   },
+   "result": {
+    "open": 14850.0,
+    "close": 14505.0,
+    "oc": -0.02323,
+    "intraday_ret": 0.02223,
+    "intraday_pnl100": 33015,
+    "next_open": 13485.0,
+    "overnight_ret": -0.07132,
+    "overnight_pnl100": -103450
+   }
+  },
+  {
+   "date": "2026-10-30",
+   "morning": {
+    "generated_at": "2026-11-30T19:56:38+09:00",
+    "pred": 0.01476,
+    "direction": 1,
+    "prev_close": 14505.0,
+    "drivers": {
+     "us_sndk": -0.0532,
+     "us_mu": -0.0498,
+     "us_sox": -0.0142,
+     "us_nvda": -0.008,
+     "ov_nk_fut": -0.0134,
+     "ov_usdjpy": -0.001
+    },
+    "vol_ann": 0.9231,
+    "lev25": 0.2708,
+    "shares25": 100,
+    "lev50": 0.5416,
+    "shares50": 300
+   },
+   "backfill": true,
+   "midday": {
+    "generated_at": "2026-11-30T19:56:38+09:00",
+    "open": 13485.0,
+    "h1_close": 13340.0,
+    "h1_ret": -0.01075,
+    "overnight": 0
+   },
+   "result": {
+    "open": 13485.0,
+    "close": 13470.0,
+    "oc": -0.00111,
+    "intraday_ret": -0.00211,
+    "intraday_pnl100": -2848,
+    "next_open": 11670.0,
+    "overnight_ret": -0.0,
+    "overnight_pnl100": 0
+   }
+  },
+  {
+   "date": "2026-11-02",
+   "morning": {
+    "generated_at": "2026-11-30T19:56:38+09:00",
+    "pred": 0.0235,
+    "direction": 1,
+    "prev_close": 13470.0,
+    "drivers": {
+     "us_sndk": -0.1347,
+     "us_mu": -0.053,
+     "us_sox": -0.072,
+     "us_nvda": -0.0422,
+     "ov_nk_fut": -0.0096,
+     "ov_usdjpy": -0.0006
+    },
+    "vol_ann": 0.915,
+    "lev25": 0.2732,
+    "shares25": 200,
+    "lev50": 0.5465,
+    "shares50": 400
+   },
+   "backfill": true,
+   "midday": {
+    "generated_at": "2026-11-30T19:56:38+09:00",
+    "open": 11670.0,
+    "h1_close": 11750.0,
+    "h1_ret": 0.00686,
+    "overnight": 1
+   },
+   "result": {
+    "open": 11670.0,
+    "close": 11345.0,
+    "oc": -0.02785,
+    "intraday_ret": -0.02885,
+    "intraday_pnl100": -33667,
+    "next_open": 11595.0,
+    "overnight_ret": 0.02104,
+    "overnight_pnl100": 23866
+   }
+  },
+  {
+   "date": "2026-11-04",
+   "morning": {
+    "generated_at": "2026-11-30T19:56:39+09:00",
+    "pred": 0.00438,
+    "direction": 0,
+    "prev_close": 11345.0,
+    "drivers": {
+     "us_sndk": -0.0212,
+     "us_mu": -0.0335,
+     "us_sox": -0.0083,
+     "us_nvda": 0.01,
+     "ov_nk_fut": -0.0015,
+     "ov_usdjpy": 0.0053
+    },
+    "vol_ann": 1.0346,
+    "lev25": 0.2416,
+    "shares25": 200,
+    "lev50": 0.4833,
+    "shares50": 400
+   },
+   "backfill": true,
+   "midday": {
+    "generated_at": "2026-11-30T19:56:39+09:00",
+    "open": 11325.0,
+    "h1_close": 10525.0,
+    "h1_ret": -0.07064,
+    "overnight": 0
+   },
+   "result": {
+    "open": 11595.0,
+    "close": 10735.0,
+    "oc": -0.07417,
+    "intraday_ret": -0.0,
+    "intraday_pnl100": 0,
+    "next_open": 9820.0,
+    "overnight_ret": -0.0,
+    "overnight_pnl100": 0
+   }
+  },
+  {
+   "date": "2026-11-05",
+   "morning": {
+    "generated_at": "2026-11-30T19:56:39+09:00",
+    "pred": -0.01073,
+    "direction": -1,
+    "prev_close": 10735.0,
+    "drivers": {
+     "us_sndk": -0.0791,
+     "us_mu": -0.07,
+     "us_sox": -0.0313,
+     "us_nvda": -0.0317,
+     "ov_nk_fut": 0.0186,
+     "ov_usdjpy": 0.002
+    },
+    "vol_ann": 1.0382,
+    "lev25": 0.2408,
+    "shares25": 200,
+    "lev50": 0.4816,
+    "shares50": 400
+   },
+   "backfill": true,
+   "midday": {
+    "generated_at": "2026-11-30T19:56:39+09:00",
+    "open": 9815.0,
+    "h1_close": 9836.0,
+    "h1_ret": 0.00214,
+    "overnight": 1
+   },
+   "result": {
+    "open": 9820.0,
+    "close": 9324.0,
+    "oc": -0.05051,
+    "intraday_ret": 0.04951,
+    "intraday_pnl100": 48618,
+    "next_open": 7900.0,
+    "overnight_ret": -0.15372,
+    "overnight_pnl100": -143332
+   }
+  },
+  {
+   "date": "2026-11-06",
+   "morning": {
+    "generated_at": "2026-11-30T19:56:39+09:00",
+    "pred": 0.03584,
+    "direction": 1,
+    "prev_close": 9324.0,
+    "drivers": {
+     "us_sndk": -0.2226,
+     "us_mu": -0.1746,
+     "us_sox": -0.1225,
+     "us_nvda": -0.0926,
+     "ov_nk_fut": -0.0614,
+     "ov_usdjpy": -0.0013
+    },
+    "vol_ann": 1.1008,
+    "lev25": 0.2271,
+    "shares25": 200,
+    "lev50": 0.4542,
+    "shares50": 400
+   },
+   "backfill": true,
+   "midday": {
+    "generated_at": "2026-11-30T19:56:39+09:00",
+    "open": 7900.0,
+    "h1_close": 8131.0,
+    "h1_ret": 0.02924,
+    "overnight": 1
+   },
+   "result": {
+    "open": 7900.0,
+    "close": 8511.0,
+    "oc": 0.07734,
+    "intraday_ret": 0.07634,
+    "intraday_pnl100": 60310,
+    "next_open": 8512.0,
+    "overnight_ret": -0.00088,
+    "overnight_pnl100": -751
+   }
+  },
+  {
+   "date": "2026-11-09",
+   "morning": {
+    "generated_at": "2026-11-30T19:56:40+09:00",
+    "pred": 0.00058,
+    "direction": 0,
+    "prev_close": 8511.0,
+    "drivers": {
+     "us_sndk": 0.0355,
+     "us_mu": 0.0512,
+     "us_sox": 0.0421,
+     "us_nvda": 0.0278,
+     "ov_nk_fut": 0.0138,
+     "ov_usdjpy": 0.0041
+    },
+    "vol_ann": 1.1172,
+    "lev25": 0.2238,
+    "shares25": 200,
+    "lev50": 0.4476,
+    "shares50": 500
+   },
+   "backfill": true,
+   "midday": {
+    "generated_at": "2026-11-30T19:56:40+09:00",
+    "open": 8512.0,
+    "h1_close": 8416.0,
+    "h1_ret": -0.01128,
+    "overnight": 0
+   },
+   "result": {
+    "open": 8512.0,
+    "close": 8302.0,
+    "oc": -0.02467,
+    "intraday_ret": -0.0,
+    "intraday_pnl100": 0,
+    "next_open": 9052.0,
+    "overnight_ret": 0.0,
+    "overnight_pnl100": 0
+   }
+  },
+  {
+   "date": "2026-11-10",
+   "morning": {
+    "generated_at": "2026-11-30T19:56:40+09:00",
+    "pred": 0.00259,
+    "direction": 0,
+    "prev_close": 8302.0,
+    "drivers": {
+     "us_sndk": 0.0616,
+     "us_mu": 0.0625,
+     "us_sox": 0.0685,
+     "us_nvda": -0.0427,
+     "ov_nk_fut": 0.0354,
+     "ov_usdjpy": -0.002
+    },
+    "vol_ann": 1.1108,
+    "lev25": 0.2251,
+    "shares25": 200,
+    "lev50": 0.4501,
+    "shares50": 500
+   },
+   "backfill": true,
+   "midday": {
+    "generated_at": "2026-11-30T19:56:40+09:00",
+    "open": 9052.0,
+    "h1_close": 8712.0,
+    "h1_ret": -0.03756,
+    "overnight": 0
+   },
+   "result": {
+    "open": 9052.0,
+    "close": 9068.0,
+    "oc": 0.00177,
+    "intraday_ret": 0.0,
+    "intraday_pnl100": 0,
+    "next_open": 8962.0,
+    "overnight_ret": -0.0,
+    "overnight_pnl100": 0
+   }
+  },
+  {
+   "date": "2026-11-11",
+   "morning": {
+    "generated_at": "2026-11-30T19:56:41+09:00",
+    "pred": 0.00189,
+    "direction": 0,
+    "prev_close": 9068.0,
+    "drivers": {
+     "us_sndk": -0.0299,
+     "us_mu": -0.011,
+     "us_sox": -0.0035,
+     "us_nvda": -0.0547,
+     "ov_nk_fut": -0.0081,
+     "ov_usdjpy": 0.0041
+    },
+    "vol_ann": 1.197,
+    "lev25": 0.2089,
+    "shares25": 200,
+    "lev50": 0.4177,
+    "shares50": 400
+   },
+   "backfill": true,
+   "midday": {
+    "generated_at": "2026-11-30T19:56:41+09:00",
+    "open": 8898.0,
+    "h1_close": 9265.0,
+    "h1_ret": 0.04125,
+    "overnight": 1
+   },
+   "result": {
+    "open": 8962.0,
+    "close": 9571.0,
+    "oc": 0.06795,
+    "intraday_ret": 0.0,
+    "intraday_pnl100": 0,
+    "next_open": 9721.0,
+    "overnight_ret": 0.01467,
+    "overnight_pnl100": 14043
+   }
+  },
+  {
+   "date": "2026-11-12",
+   "morning": {
+    "generated_at": "2026-11-30T19:56:41+09:00",
+    "pred": -0.01536,
+    "direction": -1,
+    "prev_close": 9571.0,
+    "drivers": {
+     "us_sndk": 0.1369,
+     "us_mu": 0.1189,
+     "us_sox": 0.0566,
+     "us_nvda": 0.0287,
+     "ov_nk_fut": 0.0106,
+     "ov_usdjpy": 0.0055
+    },
+    "vol_ann": 1.1685,
+    "lev25": 0.2139,
+    "shares25": 200,
+    "lev50": 0.4279,
+    "shares50": 400
+   },
+   "backfill": true,
+   "midday": {
+    "generated_at": "2026-11-30T19:56:41+09:00",
+    "open": 9583.0,
+    "h1_close": 9875.0,
+    "h1_ret": 0.03047,
+    "overnight": 1
+   },
+   "result": {
+    "open": 9721.0,
+    "close": 9300.0,
+    "oc": -0.04331,
+    "intraday_ret": 0.04231,
+    "intraday_pnl100": 41128,
+    "next_open": 9750.0,
+    "overnight_ret": 0.04739,
+    "overnight_pnl100": 44070
+   }
+  },
+  {
+   "date": "2026-11-13",
+   "morning": {
+    "generated_at": "2026-11-30T19:56:42+09:00",
+    "pred": -0.00057,
+    "direction": 0,
+    "prev_close": 9300.0,
+    "drivers": {
+     "us_sndk": -0.0411,
+     "us_mu": -0.0159,
+     "us_sox": -0.0054,
+     "us_nvda": -0.0434,
+     "ov_nk_fut": 0.0093,
+     "ov_usdjpy": 0.0011
+    },
+    "vol_ann": 1.1681,
+    "lev25": 0.214,
+    "shares25": 200,
+    "lev50": 0.4281,
+    "shares50": 400
+   },
+   "backfill": true,
+   "midday": {
+    "generated_at": "2026-11-30T19:56:42+09:00",
+    "open": 9750.0,
+    "h1_close": 9542.0,
+    "h1_ret": -0.02133,
+    "overnight": 0
+   },
+   "result": {
+    "open": 9750.0,
+    "close": 9091.0,
+    "oc": -0.06759,
+    "intraday_ret": -0.0,
+    "intraday_pnl100": 0,
+    "next_open": 9092.0,
+    "overnight_ret": 0.0,
+    "overnight_pnl100": 0
+   }
+  },
+  {
+   "date": "2026-11-16",
+   "morning": {
+    "generated_at": "2026-11-30T19:56:42+09:00",
+    "pred": 0.00197,
+    "direction": 0,
+    "prev_close": 9091.0,
+    "drivers": {
+     "us_sndk": -0.0559,
+     "us_mu": -0.0252,
+     "us_sox": -0.0343,
+     "us_nvda": -0.0201,
+     "ov_nk_fut": -0.0033,
+     "ov_usdjpy": -0.0017
+    },
+    "vol_ann": 1.1047,
+    "lev25": 0.2263,
+    "shares25": 200,
+    "lev50": 0.4526,
+    "shares50": 400
+   },
+   "backfill": true,
+   "midday": {
+    "generated_at": "2026-11-30T19:56:42+09:00",
+    "open": 9092.0,
+    "h1_close": 8888.0,
+    "h1_ret": -0.02244,
+    "overnight": 0
+   },
+   "result": {
+    "open": 9092.0,
+    "close": 8392.0,
+    "oc": -0.07699,
+    "intraday_ret": -0.0,
+    "intraday_pnl100": 0,
+    "next_open": 8242.0,
+    "overnight_ret": -0.0,
+    "overnight_pnl100": 0
+   }
+  },
+  {
+   "date": "2026-11-17",
+   "morning": {
+    "generated_at": "2026-11-30T19:56:42+09:00",
+    "pred": 0.00557,
+    "direction": 1,
+    "prev_close": 8392.0,
+    "drivers": {
+     "us_sndk": -0.0858,
+     "us_mu": -0.0762,
+     "us_sox": -0.0528,
+     "us_nvda": -0.0412,
+     "ov_nk_fut": -0.0126,
+     "ov_usdjpy": -0.0004
+    },
+    "vol_ann": 1.1067,
+    "lev25": 0.2259,
+    "shares25": 200,
+    "lev50": 0.4518,
+    "shares50": 500
+   },
+   "backfill": true,
+   "midday": {
+    "generated_at": "2026-11-30T19:56:42+09:00",
+    "open": 8066.0,
+    "h1_close": 8130.0,
+    "h1_ret": 0.00793,
+    "overnight": 1
+   },
+   "result": {
+    "open": 8242.0,
+    "close": 7966.0,
+    "oc": -0.03349,
+    "intraday_ret": -0.03449,
+    "intraday_pnl100": -28424,
+    "next_open": 8449.0,
+    "overnight_ret": 0.05963,
+    "overnight_pnl100": 47503
+   }
+  },
+  {
+   "date": "2026-11-18",
+   "morning": {
+    "generated_at": "2026-11-30T19:56:43+09:00",
+    "pred": 0.00253,
+    "direction": 0,
+    "prev_close": 7966.0,
+    "drivers": {
+     "us_sndk": -0.0147,
+     "us_mu": -0.0092,
+     "us_sox": 0.0034,
+     "us_nvda": -0.0044,
+     "ov_nk_fut": 0.0043,
+     "ov_usdjpy": 0.0018
+    },
+    "vol_ann": 1.1025,
+    "lev25": 0.2268,
+    "shares25": 200,
+    "lev50": 0.4535,
+    "shares50": 500
+   },
+   "backfill": true,
+   "midday": {
+    "generated_at": "2026-11-30T19:56:43+09:00",
+    "open": 8451.0,
+    "h1_close": 8291.0,
+    "h1_ret": -0.01893,
+    "overnight": 0
+   },
+   "result": {
+    "open": 8449.0,
+    "close": 8025.0,
+    "oc": -0.05018,
+    "intraday_ret": -0.0,
+    "intraday_pnl100": 0,
+    "next_open": 7875.0,
+    "overnight_ret": -0.0,
+    "overnight_pnl100": 0
+   }
+  },
+  {
+   "date": "2026-11-19",
+   "morning": {
+    "generated_at": "2026-11-30T19:56:43+09:00",
+    "pred": -0.00594,
+    "direction": -1,
+    "prev_close": 8025.0,
+    "drivers": {
+     "us_sndk": -0.0264,
+     "us_mu": -0.01,
+     "us_sox": 0.001,
+     "us_nvda": -0.0289,
+     "ov_nk_fut": -0.0047,
+     "ov_usdjpy": 0.0003
+    },
+    "vol_ann": 1.1072,
+    "lev25": 0.2258,
+    "shares25": 200,
+    "lev50": 0.4516,
+    "shares50": 500
+   },
+   "backfill": true,
+   "midday": {
+    "generated_at": "2026-11-30T19:56:43+09:00",
+    "open": 7912.0,
+    "h1_close": 8189.0,
+    "h1_ret": 0.03501,
+    "overnight": 1
+   },
+   "result": {
+    "open": 7875.0,
+    "close": 8271.0,
+    "oc": 0.05029,
+    "intraday_ret": -0.05129,
+    "intraday_pnl100": -40388,
+    "next_open": 7543.0,
+    "overnight_ret": -0.08902,
+    "overnight_pnl100": -73627
+   }
+  },
+  {
+   "date": "2026-11-20",
+   "morning": {
+    "generated_at": "2026-11-30T19:56:43+09:00",
+    "pred": 0.007,
+    "direction": 1,
+    "prev_close": 8271.0,
+    "drivers": {
+     "us_sndk": -0.0271,
+     "us_mu": -0.021,
+     "us_sox": -0.0241,
+     "us_nvda": -0.033,
+     "ov_nk_fut": -0.0272,
+     "ov_usdjpy": 0.0005
+    },
+    "vol_ann": 1.1087,
+    "lev25": 0.2255,
+    "shares25": 200,
+    "lev50": 0.451,
+    "shares50": 500
+   },
+   "backfill": true,
+   "midday": {
+    "generated_at": "2026-11-30T19:56:43+09:00",
+    "open": 7543.0,
+    "h1_close": 7307.0,
+    "h1_ret": -0.03129,
+    "overnight": 0
+   },
+   "result": {
+    "open": 7543.0,
+    "close": 7307.0,
+    "oc": -0.03129,
+    "intraday_ret": -0.03229,
+    "intraday_pnl100": -24354,
+    "next_open": 7907.0,
+    "overnight_ret": 0.0,
+    "overnight_pnl100": 0
+   }
+  },
+  {
+   "date": "2026-11-24",
+   "morning": {
+    "generated_at": "2026-11-30T19:56:44+09:00",
+    "pred": -0.02143,
+    "direction": -1,
+    "prev_close": 7307.0,
+    "drivers": {
+     "us_sndk": -0.0743,
+     "us_mu": 0.025,
+     "us_sox": 0.0179,
+     "us_nvda": 0.1306,
+     "ov_nk_fut": 0.0252,
+     "ov_usdjpy": -0.0013
+    },
+    "vol_ann": 1.1472,
+    "lev25": 0.2179,
+    "shares25": 200,
+    "lev50": 0.4358,
+    "shares50": 500
+   },
+   "backfill": true,
+   "midday": {
+    "generated_at": "2026-11-30T19:56:44+09:00",
+    "open": 7911.0,
+    "h1_close": 7993.0,
+    "h1_ret": 0.01037,
+    "overnight": 1
+   },
+   "result": {
+    "open": 7907.0,
+    "close": 8034.0,
+    "oc": 0.01606,
+    "intraday_ret": -0.01706,
+    "intraday_pnl100": -13491,
+    "next_open": 7122.0,
+    "overnight_ret": -0.11452,
+    "overnight_pnl100": -92003
+   }
+  },
+  {
+   "date": "2026-11-25",
+   "morning": {
+    "generated_at": "2026-11-30T19:56:44+09:00",
+    "pred": 0.00324,
+    "direction": 0,
+    "prev_close": 8034.0,
+    "drivers": {
+     "us_sndk": -0.1084,
+     "us_mu": -0.1101,
+     "us_sox": -0.0788,
+     "us_nvda": -0.0586,
+     "ov_nk_fut": -0.0227,
+     "ov_usdjpy": 0.0002
+    },
+    "vol_ann": 1.2211,
+    "lev25": 0.2047,
+    "shares25": 200,
+    "lev50": 0.4095,
+    "shares50": 500
+   },
+   "backfill": true,
+   "midday": {
+    "generated_at": "2026-11-30T19:56:44+09:00",
+    "open": 7122.0,
+    "h1_close": 6879.0,
+    "h1_ret": -0.03412,
+    "overnight": 0
+   },
+   "result": {
+    "open": 7122.0,
+    "close": 6895.0,
+    "oc": -0.03187,
+    "intraday_ret": -0.0,
+    "intraday_pnl100": 0,
+    "next_open": 7209.0,
+    "overnight_ret": 0.0,
+    "overnight_pnl100": 0
+   }
+  },
+  {
+   "date": "2026-11-26",
+   "morning": {
+    "generated_at": "2026-11-30T19:56:44+09:00",
+    "pred": 0.01369,
+    "direction": 1,
+    "prev_close": 6895.0,
+    "drivers": {
+     "us_sndk": -0.0564,
+     "us_mu": -0.0453,
+     "us_sox": -0.0065,
+     "us_nvda": -0.0391,
+     "ov_nk_fut": 0.0032,
+     "ov_usdjpy": -0.0017
+    },
+    "vol_ann": 1.2931,
+    "lev25": 0.1933,
+    "shares25": 200,
+    "lev50": 0.3867,
+    "shares50": 500
+   },
+   "backfill": true,
+   "midday": {
+    "generated_at": "2026-11-30T19:56:44+09:00",
+    "open": 7209.0,
+    "h1_close": 7818.0,
+    "h1_ret": 0.08448,
+    "overnight": 1
+   },
+   "result": {
+    "open": 7209.0,
+    "close": 7762.0,
+    "oc": 0.07671,
+    "intraday_ret": 0.07571,
+    "intraday_pnl100": 54579,
+    "next_open": 7950.0,
+    "overnight_ret": 0.02322,
+    "overnight_pnl100": 18024
+   }
+  },
+  {
+   "date": "2026-11-27",
+   "morning": {
+    "generated_at": "2026-11-30T19:56:45+09:00",
+    "pred": -0.01332,
+    "direction": -1,
+    "prev_close": 7762.0,
+    "drivers": {
+     "us_sndk": 0.0,
+     "us_mu": 0.0,
+     "us_sox": 0.0,
+     "us_nvda": 0.0,
+     "ov_nk_fut": 0.0,
+     "ov_usdjpy": 0.0003
+    },
+    "vol_ann": 1.3958,
+    "lev25": 0.1791,
+    "shares25": 200,
+    "lev50": 0.3582,
+    "shares50": 400
+   },
+   "backfill": true,
+   "midday": {
+    "generated_at": "2026-11-30T19:56:45+09:00",
+    "open": 7980.0,
+    "h1_close": 8090.0,
+    "h1_ret": 0.01378,
+    "overnight": 1
+   },
+   "result": {
+    "open": 7950.0,
+    "close": 8450.0,
+    "oc": 0.06289,
+    "intraday_ret": -0.06389,
+    "intraday_pnl100": -50795,
+    "next_open": 8900.0,
+    "overnight_ret": 0.05225,
+    "overnight_pnl100": 44155
+   }
+  },
+  {
+   "date": "2026-11-30",
+   "morning": {
+    "generated_at": "2026-11-30T19:56:45+09:00",
+    "pred": -0.01416,
+    "direction": -1,
+    "prev_close": 8450.0,
+    "drivers": {
+     "us_sndk": 0.1307,
+     "us_mu": 0.076,
+     "us_sox": 0.0469,
+     "us_nvda": 0.008,
+     "ov_nk_fut": 0.0192,
+     "ov_usdjpy": 0.0011
+    },
+    "vol_ann": 1.3336,
+    "lev25": 0.1875,
+    "shares25": 200,
+    "lev50": 0.3749,
+    "shares50": 400
+   },
+   "backfill": true,
+   "midday": {
+    "generated_at": "2026-11-30T19:56:45+09:00",
+    "open": 8895.0,
+    "h1_close": 9172.0,
+    "h1_ret": 0.03114,
+    "overnight": 1
+   },
+   "result": {
+    "open": 8900.0,
+    "close": 9496.0,
+    "oc": 0.06697,
+    "intraday_ret": -0.06797,
+    "intraday_pnl100": -60490
+   }
+  }
+ ],
+ "updated": "2026-11-30T19:56:46+09:00"
+}
