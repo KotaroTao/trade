@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>キオクシア(285A) 売買シグナル</title>
+<meta name="description" content="キオクシア(285A)の日中・夜間売買シグナルと仮想売買の記録（検証用、投資助言ではありません）">
+<style>
+  :root {
+    color-scheme: light;
+    --surface: #ffffff; --surface-2: #f6f6f4; --border: #e7e7e7;
+    --text: #1f1f1f; --text-2: #6b6b6b; --grid: #e7e7e7;
+    --s1: #257de0; --s2: #f47230; --s3: #00b894;
+    --up: #c8102e; --down: #1b64be;
+    --buy: #b3122e; --buy-bg: #fde4e7; --sell: #1b64be; --sell-bg: #e3effd;
+    --neutral-bg: #efefef;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --surface: #191919; --surface-2: #222222; --border: #303030;
+      --text: #efefef; --text-2: #9c9c9c; --grid: #303030;
+      --s1: #338ced; --s2: #e76624; --s3: #00a888;
+      --up: #ff7b86; --down: #84b9f3;
+      --buy: #ff9aa3; --buy-bg: #4a1820; --sell: #84b9f3; --sell-bg: #16304f;
+      --neutral-bg: #2c2c2c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+    line-height: 1.6; }
+  main { max-width: 960px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.35rem; margin: 0 0 4px; }
+  h2 { font-size: 1.1rem; margin: 32px 0 12px; }
+  .sub { color: var(--text-2); font-size: .85rem; }
+  .notice { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px 14px; font-size: .82rem; color: var(--text-2); margin: 14px 0; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .card { border: 1px solid var(--border); border-radius: 10px; padding: 16px; background: var(--surface); }
+  .card .label { font-size: .8rem; color: var(--text-2); }
+  .card .big { font-size: 1.9rem; font-weight: 700; margin: 4px 0; }
+  .card .detail { font-size: .85rem; }
+  .pill { display: inline-block; padding: 0 10px; border-radius: 999px; font-weight: 700; }
+  .buy { color: var(--buy); background: var(--buy-bg); }
+  .sell { color: var(--sell); background: var(--sell-bg); }
+  .none { color: var(--text-2); background: var(--neutral-bg); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .tile { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+  .tile .v { font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .tile .k { font-size: .78rem; color: var(--text-2); }
+  .controls { display: flex; gap: 16px; align-items: center; margin: 0 0 10px; font-size: .85rem; flex-wrap: wrap; }
+  .chart-wrap { position: relative; border: 1px solid var(--border); border-radius: 10px; padding: 8px 8px 4px; }
+  svg text { fill: var(--text-2); font-size: 11px; }
+  .legend { display: flex; gap: 16px; font-size: .8rem; margin: 2px 6px 6px; flex-wrap: wrap; }
+  .legend span::before { content: ""; display: inline-block; width: 14px; height: 2px; margin-right: 6px;
+    vertical-align: middle; background: var(--c); }
+  .tooltip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 10px; font-size: .78rem; box-shadow: 0 2px 8px rgba(0,0,0,.12);
+    display: none; white-space: nowrap; z-index: 2; }
+  .tooltip i { display: inline-block; width: 10px; height: 2px; margin-right: 6px; vertical-align: middle; }
+  table { width: 100%; border-collapse: collapse; font-size: .82rem; font-variant-numeric: tabular-nums; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--text-2); font-weight: 600; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+  .pos { color: var(--up); } .neg { color: var(--down); }
+  .tag { font-size: .7rem; color: var(--text-2); border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; margin-left: 4px; }
+  ul.rules { padding-left: 1.2em; font-size: .88rem; }
+  footer { margin-top: 40px; font-size: .75rem; color: var(--text-2); }
+</style>
+</head>
+<body>
+<main>
+  <h1>キオクシア(285A) 売買シグナル</h1>
+  <div class="sub">最終更新: <span id="updated">–</span>　／　平日 8時台・10時半ごろ・17時ごろに自動更新</div>
+  <div class="notice">
+    検証目的で公開している自動計算の結果です。投資助言ではなく、将来の利益を保証するものではありません。
+    データは Yahoo Finance から取得しており、遅延・誤り・更新漏れがありえます。売買の判断はご自身の責任で行ってください。
+  </div>
+
+  <h2 id="today-title">本日のシグナル</h2>
+  <div class="cards">
+    <div class="card" id="card-intraday">
+      <div class="label">日中（寄成で建て → 引成で決済）</div>
+      <div class="big" id="intraday-action">–</div>
+      <div class="detail" id="intraday-detail"></div>
+    </div>
+    <div class="card" id="card-overnight">
+      <div class="label">夜間（引成で買い → 翌営業日の寄成で売り）</div>
+      <div class="big" id="overnight-action">–</div>
+      <div class="detail" id="overnight-detail"></div>
+    </div>
+  </div>
+
+  <h2>仮想売買の記録</h2>
+  <div class="controls">
+    <label><input type="checkbox" id="incl-backfill" checked> 事後計算分（公開前の期間）を含める</label>
+  </div>
+  <div class="tiles" id="tiles"></div>
+  <div style="height:12px"></div>
+  <div class="chart-wrap">
+    <div class="legend" id="legend"></div>
+    <svg id="chart" width="100%" height="280" role="img" aria-label="累計損益（100株固定）"></svg>
+    <div class="tooltip" id="tooltip"></div>
+  </div>
+  <div style="height:12px"></div>
+  <div class="table-wrap">
+    <table id="table">
+      <thead><tr>
+        <th>日付</th><th>日中シグナル</th><th>予測</th><th>寄り→引け</th><th>日中損益</th>
+        <th>9時台</th><th>夜間</th><th>夜間損益</th><th>合計</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="sub" style="margin-top:6px">プラスは赤、マイナスは青で表示。損益は100株固定・片道0.05%のコスト込みの仮想値（円）。夜間損益は翌営業日の寄付き後に確定します。</div>
+
+  <h2>ルール</h2>
+  <ul class="rules">
+    <li><b>日中</b>：寄付き前に分かる情報（前夜の米国半導体株、朝8時の日経先物・ドル円、前日の韓国・国内半導体株、キオクシア自身の値動き）からリッジ回帰で「寄り→引け」を予測。+0.5%超なら買い、-0.5%未満なら売り、それ以外は見送り。モデルは過去データだけで毎日学習し直します。</li>
+    <li><b>夜間</b>：9時台（寄り→10時）が上昇した日は、引けで買い、翌営業日の寄付きで売り。</li>
+    <li><b>取引額の目安</b>：前日までの20日間の値動きの大きさから、年率25%（控えめ）〜50%のリスクになるよう資金に対する比率を決めます（最大1倍）。表示している株数は資金1,000万円あたり・100株単位です。</li>
+  </ul>
+  <div class="sub">2026年1〜11月のバックテスト（設定選びに使っていない期間、リスク25%調整・コスト込み）：日中のみ +30%（最大下落 -10%）。
+    バックテストの詳細は <a href="https://github.com/KotaroTao/trade/blob/main/kioxia/REPORT.md">REPORT.md</a>。</div>
+
+  <footer>
+    ソースコード: <a href="https://github.com/KotaroTao/trade">github.com/KotaroTao/trade</a>（kioxia/live.py）
+  </footer>
+</main>
+
+<script>
+(function () {
+  const yen = v => (v >= 0 ? "+" : "−") + Math.abs(Math.round(v)).toLocaleString("ja-JP") + "円";
+  const pct = (v, d = 2) => (v >= 0 ? "+" : "−") + Math.abs(v * 100).toFixed(d) + "%";
+  const cls = v => v > 0 ? "pos" : v < 0 ? "neg" : "";
+  const act = d => d === 1 ? ["買い", "buy"] : d === -1 ? ["売り", "sell"] : ["見送り", "none"];
+  const el = id => document.getElementById(id);
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  let DATA = null;
+
+  fetch("data/signals.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+    DATA = d;
+    el("updated").textContent = d.updated ? d.updated.replace("T", " ").slice(0, 16) : "–";
+    renderToday();
+    renderHistory();
+    el("incl-backfill").addEventListener("change", renderHistory);
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderHistory);
+  }).catch(() => { el("intraday-action").textContent = "データを読み込めませんでした"; });
+
+  function renderToday() {
+    const recs = DATA.records.filter(r => r.morning);
+    if (!recs.length) return;
+    const r = recs[recs.length - 1];
+    const m = r.morning;
+    el("today-title").textContent = r.date.replace(/-/g, "/") + " のシグナル";
+    const [a, c] = act(m.direction);
+    el("intraday-action").innerHTML = `<span class="pill ${c}">${a}</span>`;
+    let det = `予測（寄り→引け） ${pct(m.pred)}　前日終値 ${Math.round(m.prev_close).toLocaleString("ja-JP")}円`;
+    if (m.direction !== 0) det += `<br>目安株数（資金1,000万円あたり）：${m.shares25}株（リスク25%）〜${m.shares50}株（50%）`;
+    const dv = m.drivers || {};
+    const names = { us_sndk: "SNDK", us_mu: "マイクロン", us_sox: "SOX", us_nvda: "NVIDIA", ov_nk_fut: "日経先物", ov_usdjpy: "ドル円" };
+    const parts = Object.keys(names).filter(k => dv[k] != null).map(k => `${names[k]} ${pct(dv[k], 1)}`);
+    if (parts.length) det += `<br><span class="sub">前夜〜朝の動き：${parts.join("　")}</span>`;
+    el("intraday-detail").innerHTML = det;
+    if (r.midday) {
+      const md = r.midday;
+      el("overnight-action").innerHTML = md.overnight ? `<span class="pill buy">引けで買い</span>` : `<span class="pill none">持たない</span>`;
+      el("overnight-detail").innerHTML = `9時台（寄り→10時） ${pct(md.h1_ret)}`;
+    } else {
+      el("overnight-action").innerHTML = `<span class="pill none">10時半ごろ更新</span>`;
+      el("overnight-detail").textContent = "9時台の値動きが確定したら表示します";
+    }
+  }
+
+  function rows() {
+    const incl = el("incl-backfill").checked;
+    return DATA.records.filter(r => r.morning && (incl || !r.backfill));
+  }
+
+  function renderHistory() {
+    const rs = rows();
+    // 集計
+    let nId = 0, winId = 0, sumId = 0, nOn = 0, winOn = 0, sumOn = 0, eq25 = 1;
+    const series = [];
+    let cId = 0, cOn = 0;
+    rs.forEach(r => {
+      const res = r.result || {}, m = r.morning;
+      const lev = m.lev25 || 0;
+      if (m.direction !== 0 && res.intraday_pnl100 != null) {
+        nId++; if (res.intraday_pnl100 > 0) winId++; sumId += res.intraday_pnl100;
+        eq25 *= 1 + lev * res.intraday_ret;
+      }
+      if (r.midday && r.midday.overnight && res.overnight_pnl100 != null) {
+        nOn++; if (res.overnight_pnl100 > 0) winOn++; sumOn += res.overnight_pnl100;
+        eq25 *= 1 + lev * res.overnight_ret;
+      }
+      if (res.intraday_pnl100 != null) {
+        cId += res.intraday_pnl100 || 0;
+        cOn += res.overnight_pnl100 || 0;
+        series.push({ date: r.date, id: cId, on: cOn, tot: cId + cOn, backfill: !!r.backfill });
+      }
+    });
+    const tiles = [
+      ["日中 取引回数 / 勝率", `${nId}回 / ${nId ? Math.round(winId / nId * 100) : 0}%`],
+      ["日中 累計（100株）", yen(sumId), sumId],
+      ["夜間 取引回数 / 勝率", `${nOn}回 / ${nOn ? Math.round(winOn / nOn * 100) : 0}%`],
+      ["夜間 累計（100株）", yen(sumOn), sumOn],
+      ["合計（リスク25%調整）", pct(eq25 - 1, 1), eq25 - 1],
+    ];
+    el("tiles").innerHTML = tiles.map(t => `<div class="tile"><div class="k">${t[0]}</div><div class="v ${t[2] != null ? cls(t[2]) : ""}">${t[1]}</div></div>`).join("");
+    drawChart(series);
+    // 表（新しい順）
+    const tb = el("table").querySelector("tbody");
+    tb.innerHTML = rs.slice().reverse().map(r => {
+      const m = r.morning, md = r.midday || {}, res = r.result || {};
+      const [a, c] = act(m.direction);
+      const idp = res.intraday_pnl100, onp = res.overnight_pnl100;
+      const tot = (idp != null ? idp : 0) + (onp != null ? onp : 0);
+      const on = md.overnight == null ? "–" : (md.overnight ? `<span class="pill buy">買い</span>` : `<span class="pill none">なし</span>`);
+      return `<tr>
+        <td>${r.date}${r.backfill ? '<span class="tag">事後計算</span>' : ""}</td>
+        <td><span class="pill ${c}">${a}</span></td>
+        <td>${pct(m.pred)}</td>
+        <td class="${cls(res.oc)}">${res.oc != null ? pct(res.oc) : "–"}</td>
+        <td class="${cls(idp)}">${idp != null ? (m.direction ? yen(idp) : "–") : "–"}</td>
+        <td class="${cls(md.h1_ret)}">${md.h1_ret != null ? pct(md.h1_ret) : "–"}</td>
+        <td>${on}</td>
+        <td class="${cls(onp)}">${onp != null ? (md.overnight ? yen(onp) : "–") : (md.overnight ? "未確定" : "–")}</td>
+        <td class="${cls(tot)}">${idp != null ? yen(tot) : "–"}</td></tr>`;
+    }).join("");
+  }
+
+  function drawChart(series) {
+    const svg = el("chart"), tip = el("tooltip");
+    const cols = [["合計", "tot", css("--s1")], ["日中", "id", css("--s2")], ["夜間", "on", css("--s3")]];
+    el("legend").innerHTML = cols.map(c => `<span style="--c:${c[2]}">${c[0]}</span>`).join("") +
+      `<span class="sub" style="margin-left:auto">累計損益（100株固定・円）</span>`;
+    const W = svg.clientWidth || 900, H = 280, ml = 64, mr = 52, mt = 10, mb = 26;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    if (series.length < 2) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle">記録がたまると表示されます</text>`; return; }
+    const vals = series.flatMap(s => [s.tot, s.id, s.on, 0]);
+    let lo = Math.min(...vals), hi = Math.max(...vals);
+    const pad = (hi - lo) * 0.08 || 1000; lo -= pad; hi += pad;
+    const x = i => ml + (W - ml - mr) * (i / (series.length - 1));
+    const y = v => mt + (H - mt - mb) * (1 - (v - lo) / (hi - lo));
+    const step = niceStep((hi - lo) / 5);
+    let g = "";
+    for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) {
+      g += `<line x1="${ml}" x2="${W - mr}" y1="${y(v)}" y2="${y(v)}" stroke="${css("--grid")}" stroke-width="${v === 0 ? 1.2 : .6}"/>`;
+      g += `<text x="${ml - 6}" y="${y(v) + 4}" text-anchor="end">${Math.round(v / 10000).toLocaleString("ja-JP")}万</text>`;
+    }
+    const nTicks = Math.min(6, series.length);
+    for (let k = 0; k < nTicks; k++) {
+      const i = Math.round(k * (series.length - 1) / (nTicks - 1));
+      g += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${series[i].date.slice(5).replace("-", "/")}</text>`;
+    }
+    // 事後計算の範囲を薄く表示
+    const lastBf = series.map(s => s.backfill).lastIndexOf(true);
+    if (lastBf >= 0 && lastBf < series.length - 1) {
+      g += `<line x1="${x(lastBf + .5)}" x2="${x(lastBf + .5)}" y1="${mt}" y2="${H - mb}" stroke="${css("--text-2")}" stroke-dasharray="3 3" stroke-width="1"/>`;
+      g += `<text x="${x(lastBf + .5) + 4}" y="${mt + 10}">公開後 →</text>`;
+    }
+    cols.forEach(([name, key, color]) => {
+      const d = series.map((s, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(s[key]).toFixed(1)}`).join("");
+      g += `<path d="${d}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round"/>`;
+      const last = series[series.length - 1][key];
+      g += `<text x="${W - mr + 4}" y="${y(last) + 4}" style="fill:${css("--text")}">${name}</text>`;
+    });
+    g += `<line id="xh" y1="${mt}" y2="${H - mb}" stroke="${css("--text-2")}" stroke-width="1" visibility="hidden"/>`;
+    g += `<rect x="${ml}" y="${mt}" width="${W - ml - mr}" height="${H - mt - mb}" fill="transparent" id="hit"/>`;
+    svg.innerHTML = g;
+    const hit = svg.querySelector("#hit"), xh = svg.querySelector("#xh");
+    function move(ev) {
+      const rect = svg.getBoundingClientRect();
+      const cx = (ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left;
+      const px = cx * W / rect.width;
+      const i = Math.max(0, Math.min(series.length - 1, Math.round((px - ml) / (W - ml - mr) * (series.length - 1))));
+      const s = series[i];
+      xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+      tip.innerHTML = `<b>${s.date}</b>${s.backfill ? '　<span class="sub">事後計算</span>' : ""}<br>` +
+        cols.map(([n, k, c]) => `<i style="background:${c}"></i>${n}　${yen(s[k])}`).join("<br>");
+      tip.style.display = "block";
+      const left = x(i) * rect.width / W;
+      tip.style.left = (left > rect.width / 2 ? left - tip.offsetWidth - 12 : left + 12) + "px";
+      tip.style.top = "30px";
+    }
+    hit.addEventListener("mousemove", move);
+    hit.addEventListener("touchmove", move, { passive: true });
+    hit.addEventListener("mouseleave", () => { tip.style.display = "none"; xh.setAttribute("visibility", "hidden"); });
+  }
+
+  function niceStep(raw) {
+    const p = Math.pow(10, Math.floor(Math.log10(raw)));
+    const n = raw / p;
+    return (n < 1.5 ? 1 : n < 3 ? 2 : n < 7 ? 5 : 10) * p;
+  }
+})();
+</script>
+</body>
+</html>

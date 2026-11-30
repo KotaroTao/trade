@@ -7,6 +7,7 @@
   ・日経先物/ドル円: D 8:00 JST 時点（その前に始まった1時間足の終値）と prev 15:00 JST 時点の比
   ・韓国株/国内半導体株: prev 当日の騰落率（キオクシアと同じ時間帯なので1日遅れの情報）
 """
+import time
 from pathlib import Path
 
 import numpy as np
@@ -21,18 +22,36 @@ JP = {"8035.T": "tel", "6857.T": "advantest", "^N225": "n225"}
 FUT = {"NIY=F": "nk_fut", "JPY=X": "usdjpy"}
 
 
+_REFRESHED: set = set()  # 同じプロセス内では1回だけ再取得する
+
+
 def _fetch(ticker: str, interval: str, refresh: bool = False) -> pd.DataFrame:
     DATA_DIR.mkdir(exist_ok=True)
     f = DATA_DIR / f"{ticker.replace('^', '_').replace('=', '_')}_{interval}.pkl"
-    if f.exists() and not refresh:
+    key = (ticker, interval)
+    if f.exists() and (not refresh or key in _REFRESHED):
         return pd.read_pickle(f)
     t = yf.Ticker(ticker)
-    if interval == "1d":
-        df = t.history(start="2024-06-01", interval="1d", auto_adjust=False)
+    last_err = None
+    for attempt in range(4):  # Yahoo の一時的なエラーに備えて再試行
+        try:
+            if interval == "1d":
+                df = t.history(start="2024-06-01", interval="1d", auto_adjust=False)
+            else:
+                df = t.history(period="730d", interval=interval, auto_adjust=False)
+            if len(df):
+                break
+        except Exception as e:
+            last_err = e
+        time.sleep(3 * (attempt + 1))
     else:
-        df = t.history(period="730d", interval=interval, auto_adjust=False)
+        if f.exists():
+            print(f"warning: {ticker} {interval} の取得に失敗、キャッシュを使用: {last_err}")
+            return pd.read_pickle(f)
+        raise RuntimeError(f"{ticker} {interval} の取得に失敗: {last_err}")
     df = df[["Open", "High", "Low", "Close", "Volume"]]
     df.to_pickle(f)
+    _REFRESHED.add(key)
     return df
 
 
@@ -75,8 +94,14 @@ def _value_at(h: pd.DataFrame, ts_jst: pd.Timestamp) -> float:
     return h["Close"].iloc[pos] if pos >= 0 else np.nan
 
 
-def build_features(refresh=False) -> pd.DataFrame:
+def build_features(refresh=False, asof=None) -> pd.DataFrame:
+    """asof（東京の日付）を指定すると、その日の行がまだ無くても追加して寄付き前特徴量を計算する。"""
     k = daily(KIOXIA, refresh)
+    if asof is not None:
+        asof = pd.Timestamp(asof).normalize()
+        k = k[k.index <= asof]
+        if asof not in k.index:
+            k.loc[asof] = np.nan
     intra = kioxia_intraday(refresh)
     df = pd.DataFrame(index=k.index)
     df["open"], df["high"], df["low"], df["close"], df["volume"] = k["Open"], k["High"], k["Low"], k["Close"], k["Volume"]
